@@ -1,0 +1,18 @@
+{
+  "id": "build",
+  "role": "developer",
+  "description": "Implement brief.md and the approved design. Provide responsive accessible controls, an offline local HTML entry point, a Node-testable engine, and executable tests covering win, timeout, collision, cooldown, and reset. Run the tests.",
+  "outputs": [
+    "output/team/index.html",
+    "output/team/game.js",
+    "output/team/tests.js"
+  ],
+  "depends_on": [
+    "design"
+  ],
+  "status": "done",
+  "created_at": "2026-12-03T01:55:33+00:00",
+  "started_at": "2026-12-03T02:11:06+00:00",
+  "completed_at": "2026-12-03T02:13:14+00:00",
+  "note": "Implemented the offline game with keyboard and touch controls. All five Node tests passed. Browser checks were not run."
+}

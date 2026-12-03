@@ -1,0 +1,13 @@
+test_cannot_mark_missing_output_done (test_workflow.WorkflowTests.test_cannot_mark_missing_output_done) ... ok
+test_dependency_blocks_dispatch (test_workflow.WorkflowTests.test_dependency_blocks_dispatch) ... ok
+test_file_handoff_and_done (test_workflow.WorkflowTests.test_file_handoff_and_done) ... ok
+test_launch_uses_one_workspace_and_two_tools (test_workflow.WorkflowTests.test_launch_uses_one_workspace_and_two_tools) ... ok
+test_no_path_escape_or_duplicate (test_workflow.WorkflowTests.test_no_path_escape_or_duplicate) ... ok
+test_release_blocks_incomplete_run (test_workflow.WorkflowTests.test_release_blocks_incomplete_run) ... ok
+test_release_gate_requires_real_change_and_approval (test_workflow.WorkflowTests.test_release_gate_requires_real_change_and_approval) ... ok
+test_review_revision_preserves_first_version (test_workflow.WorkflowTests.test_review_revision_preserves_first_version) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.019s
+
+OK

@@ -1,0 +1,18 @@
+{
+  "id": "build-revision",
+  "role": "developer",
+  "description": "Address the dropped quick turns reproduced in review/initial.md. Honor a fresh short keyboard press and on-screen direction tap while another direction is held. Preserve held-repeat cadence, clear pending input on restart and focus loss, and add and run a regression covering both inputs. Use the preserved first build in review/before-review for reference.",
+  "outputs": [
+    "output/team/game.js",
+    "output/team/tests.js"
+  ],
+  "depends_on": [
+    "qa-initial"
+  ],
+  "status": "done",
+  "created_at": "2026-12-03T02:15:30+00:00",
+  "revision_of": "build",
+  "started_at": "2026-12-03T02:15:34+00:00",
+  "completed_at": "2026-12-03T02:16:19+00:00",
+  "note": "Queued quick keyboard and on-screen turns at the existing repeat cadence. Restart and focus loss clear queued input. All eight Node tests passed with mocked DOM input coverage."
+}

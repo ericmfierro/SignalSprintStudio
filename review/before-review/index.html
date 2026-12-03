@@ -1,0 +1,91 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signal Sprint</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #080f1d;
+      color: #ecf5ff;
+      font: 1rem/1.4 system-ui, sans-serif;
+      color-scheme: dark;
+    }
+    main { max-width: 38rem; margin: auto; padding: .75rem; }
+    h1 { margin: 0 0 .5rem; font-size: clamp(1.6rem, 5vw, 2.5rem); }
+    .hud {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: .375rem;
+      margin: 0 0 .5rem;
+    }
+    .hud div { background: #13243b; border-radius: .35rem; padding: .35rem .55rem; }
+    dt { color: #b7cbe0; font-size: .85rem; }
+    dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid #3c566f;
+      border-radius: .35rem;
+    }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; margin-top: .5rem; }
+    .pad {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(3.25rem, auto));
+      gap: .25rem;
+    }
+    .up { grid-column: 2; }
+    .left { grid-column: 1; }
+    .actions { display: flex; flex-wrap: wrap; gap: .25rem; }
+    button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: .25rem .5rem;
+      border: 1px solid #53718f;
+      border-radius: .35rem;
+      background: #182c46;
+      color: inherit;
+      font: inherit;
+      cursor: pointer;
+    }
+    .pad button { touch-action: none; user-select: none; }
+    button:active { background: #315776; }
+    button:focus-visible { outline: 3px solid #63edfa; outline-offset: 2px; }
+    button:disabled { opacity: .65; cursor: default; }
+    p { margin: .5rem 0 0; }
+    .hint { color: #b7cbe0; font-size: .875rem; }
+    @media (max-width: 25rem) {
+      .controls { justify-content: space-between; align-items: end; }
+    }
+  </style>
+  <script src="game.js" defer></script>
+</head>
+<body>
+  <main>
+    <h1>Signal Sprint</h1>
+    <dl class="hud" aria-label="Game status">
+      <div><dt>Beacons</dt><dd id="score">0 / 5</dd></div>
+      <div><dt>Time</dt><dd id="time">30.0 s</dd></div>
+      <div><dt>State</dt><dd id="status">Ready</dd></div>
+    </dl>
+    <canvas width="480" height="320" role="img" aria-label="Arena with a notched rover, diamond beacons, and triangular hazards"></canvas>
+    <div class="controls">
+      <div class="pad" role="group" aria-label="Direction controls">
+        <button type="button" class="up" data-direction="up">Up</button>
+        <button type="button" class="left" data-direction="left">Left</button>
+        <button type="button" data-direction="down">Down</button>
+        <button type="button" data-direction="right">Right</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="start">Start</button>
+        <button type="button" id="restart">Restart</button>
+      </div>
+    </div>
+    <p id="message" role="status">Collect five beacons in 30 seconds.</p>
+    <p class="hint">Move with arrow keys, WASD, or the direction buttons.</p>
+  </main>
+</body>
+</html>

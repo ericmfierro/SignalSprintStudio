@@ -1,0 +1,16 @@
+{
+  "id": "marketing",
+  "role": "marketer",
+  "description": "Inspect the shipped game. Write a short store description, accurate controls, and three distinct launch posts grounded in the implementation.",
+  "outputs": [
+    "output/team/launch.md"
+  ],
+  "depends_on": [
+    "build"
+  ],
+  "status": "done",
+  "created_at": "2026-12-03T01:55:33+00:00",
+  "started_at": "2026-12-03T02:13:31+00:00",
+  "completed_at": "2026-12-03T02:14:02+00:00",
+  "note": "Created output/team/launch.md with store description, accurate controls, and three distinct launch posts grounded in the shipped game."
+}

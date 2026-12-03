@@ -1,0 +1,27 @@
+{"time": "2026-12-03T01:35:36+00:00", "event": "workspace_created", "workspace": "w2", "panes": {"coordinator": "w2:p1", "designer": "w2:p2", "developer": "w2:p3", "marketer": "w2:p4", "reviewer": "w2:p5"}, "tools": {"coordinator": "codex", "designer": "opencode", "developer": "codex", "marketer": "opencode", "reviewer": "codex"}}
+{"time": "2026-12-03T01:35:40+00:00", "event": "agent_started", "role": "coordinator", "tool": "codex", "pane": "w2:p1"}
+{"time": "2026-12-03T01:35:44+00:00", "event": "agent_started", "role": "designer", "tool": "opencode", "pane": "w2:p2"}
+{"time": "2026-12-03T01:51:45+00:00", "event": "owner_request", "role": "coordinator", "brief": "brief.md"}
+{"time": "2026-12-03T01:54:52+00:00", "event": "owner_request", "role": "coordinator", "brief": "brief.md"}
+{"time": "2026-12-03T01:55:33+00:00", "event": "assigned", "task": "design", "role": "designer", "revision_of": null}
+{"time": "2026-12-03T01:55:33+00:00", "event": "assigned", "task": "build", "role": "developer", "revision_of": null}
+{"time": "2026-12-03T01:55:33+00:00", "event": "assigned", "task": "marketing", "role": "marketer", "revision_of": null}
+{"time": "2026-12-03T01:55:33+00:00", "event": "assigned", "task": "qa-initial", "role": "reviewer", "revision_of": null}
+{"time": "2026-12-03T02:08:30+00:00", "event": "dispatched", "task": "design", "role": "designer", "tool": "opencode"}
+{"time": "2026-12-03T02:10:54+00:00", "event": "done", "task": "design", "role": "designer", "note": "Wrote output/team/design.md (5980 bytes) covering 30s timer, five-beacon win, two hazards, 1.0s damage cooldown with zero floor and beacon return, timeout, controls, Ready/Playing/Won/Lost states, visual/accessibility direction, edge cases, and measurable acceptance criteria. Verified file exists non-empty and contains all required elements; no automated design test exists."}
+{"time": "2026-12-03T02:11:06+00:00", "event": "dispatched", "task": "build", "role": "developer", "tool": "codex"}
+{"time": "2026-12-03T02:13:14+00:00", "event": "done", "task": "build", "role": "developer", "note": "Implemented the offline game with keyboard and touch controls. All five Node tests passed. Browser checks were not run."}
+{"time": "2026-12-03T02:13:31+00:00", "event": "dispatched", "task": "marketing", "role": "marketer", "tool": "opencode"}
+{"time": "2026-12-03T02:14:02+00:00", "event": "done", "task": "marketing", "role": "marketer", "note": "Created output/team/launch.md with store description, accurate controls, and three distinct launch posts grounded in the shipped game."}
+{"time": "2026-12-03T02:14:09+00:00", "event": "dispatched", "task": "qa-initial", "role": "reviewer", "tool": "codex"}
+{"time": "2026-12-03T02:15:26+00:00", "event": "done", "task": "qa-initial", "role": "reviewer", "note": "Five engine tests passed. Reproduced dropped quick turns. Edge launch failed."}
+{"time": "2026-12-03T02:15:30+00:00", "event": "snapshot", "path": "review\\before-review"}
+{"time": "2026-12-03T02:15:30+00:00", "event": "assigned", "task": "build-revision", "role": "developer", "revision_of": "build"}
+{"time": "2026-12-03T02:15:34+00:00", "event": "dispatched", "task": "build-revision", "role": "developer", "tool": "codex"}
+{"time": "2026-12-03T02:16:19+00:00", "event": "done", "task": "build-revision", "role": "developer", "note": "Queued quick keyboard and on-screen turns at the existing repeat cadence. Restart and focus loss clear queued input. All eight Node tests passed with mocked DOM input coverage."}
+{"time": "2026-12-03T02:16:27+00:00", "event": "assigned", "task": "qa-final", "role": "reviewer", "revision_of": null}
+{"time": "2026-12-03T02:16:30+00:00", "event": "dispatched", "task": "qa-final", "role": "reviewer", "tool": "codex"}
+{"time": "2026-12-03T02:17:37+00:00", "event": "done", "task": "qa-final", "role": "reviewer", "note": "Verified both quick-turn fixes and input clearing. Eight Node tests passed. Edge startup failed."}
+{"time": "2026-12-03T02:17:46+00:00", "event": "release_verified", "changed": ["output/team/game.js", "output/team/tests.js"]}
+{"time": "2026-12-03T02:30:34+00:00", "event": "release_verified", "changed": ["output/team/game.js", "output/team/tests.js"]}
+{"time": "2026-12-03T02:54:52+00:00", "event": "release_verified", "changed": ["output/team/game.js", "output/team/tests.js"]}

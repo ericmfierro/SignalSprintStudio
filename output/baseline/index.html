@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Collect five signal beacons in a 30-second rover sprint.">
+  <title>Signal Sprint</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --ink: #eef6fa;
+      --muted: #aebfc9;
+      --lime: #dafa79;
+      --panel: #14232b;
+      --line: #50656e;
+      font: 100%/1.45 system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    body { margin: 0; background: #0b151c; color: var(--ink); }
+    main { width: min(94%, 54rem); margin: 0 auto; padding: 1.5rem 0; }
+    h1 { margin: 0; font-size: clamp(2.35rem, 7vw, 4rem); line-height: 1; letter-spacing: -.055em; }
+    p { margin: .5rem 0; }
+    header p, .hint { color: var(--muted); }
+    .console {
+      display: grid; grid-template-columns: minmax(0, 1fr) 12rem;
+      align-items: start; gap: .9rem; margin-top: 1.15rem;
+    }
+    .field, .controls { min-width: 0; }
+    .hud { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin: 0 0 .6rem; }
+    .hud div { border: 1px solid var(--line); border-radius: .5rem; padding: .45rem .7rem; background: var(--panel); }
+    dt { color: var(--muted); }
+    dd { margin: 0; font: bold 1.4rem/1.35 ui-monospace, monospace; }
+    #board {
+      display: grid; grid-template: repeat(8, minmax(0, 1fr)) / repeat(12, minmax(0, 1fr));
+      position: relative; isolation: isolate; aspect-ratio: 3/2; border: 1px solid var(--line);
+      border-radius: .5rem; overflow: hidden; background-color: #12242c;
+      background-image: linear-gradient(to right, #344d56 1px, transparent 1px),
+                        linear-gradient(to bottom, #344d56 1px, transparent 1px),
+                        radial-gradient(ellipse at 68% 35%, #29434a, transparent 70%);
+      background-size: calc(100% / 12) calc(100% / 8), calc(100% / 12) calc(100% / 8), 100% 100%;
+    }
+    #board span {
+      display: grid; place-items: center; place-self: center; width: 80%; height: 80%;
+      color: #111d24; font: 900 clamp(.75rem, 3vw, 1.25rem)/1 ui-monospace, monospace;
+    }
+    .rover { background: #a2eaff; border: 2px solid #f1fcff; border-radius: .25rem; z-index: 3; }
+    .rover.protected { border: 2px dashed #162734; background: #fcf0ad; }
+    .beacon { background: var(--lime); border-radius: 50%; }
+    .hazard { background: #ffab96; clip-path: polygon(50% 0, 100% 100%, 0 100%); padding-top: 20%; z-index: 2; }
+    #status { font-weight: 750; margin-top: .7rem; color: var(--lime); }
+    .controls { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .65rem; }
+    button {
+      min-height: 44px; border: 1px solid #74929d; border-radius: .4rem; padding: .35rem .5rem;
+      font: inherit; font-weight: 700; background: #283f49; color: var(--ink); cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: #3c5862; }
+    button:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+    button:disabled { opacity: .62; cursor: default; }
+    #start { background: var(--lime); color: #172214; }
+    #start:hover { background: #e7ffab; }
+    .actions { display: flex; flex-wrap: wrap; gap: .4rem; }
+    .actions button { flex: 1; }
+    .pad { display: grid; grid-template-columns: repeat(3, 1fr); gap: .3rem; margin-top: .85rem; }
+    .pad button { touch-action: none; user-select: none; padding-inline: .15rem; font-size: .9rem; }
+    .pad button:first-child { grid-column: 2; }
+    .pad button:nth-child(2) { grid-column: 1; }
+    .legend { margin: .6rem 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .3rem 1rem; }
+    .legend b { display: inline-block; min-width: 1.1em; text-align: center; color: var(--lime); font-family: monospace; }
+    .legend li:first-child b { color: #a2eaff; }
+    .legend li:last-child b { color: #ffab96; }
+    #position { overflow-wrap: anywhere; }
+    @media (max-width: 42rem) {
+      .console { grid-template-columns: minmax(0, 1fr); }
+      .pad { width: min(100%, 16rem); margin-inline: auto; }
+      main { width: 94%; padding-top: 1rem; }
+    }
+  </style>
+  <script src="./game.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Signal Sprint</h1>
+      <p>Collect five beacons in 30 seconds. Dodge two patrolling hazards.</p>
+    </header>
+    <div class="console">
+      <section class="field" aria-label="Playfield">
+        <dl class="hud">
+          <div><dt>Beacons</dt><dd id="score">0 / 5</dd></div>
+          <div><dt>Time left</dt><dd id="time">30 s</dd></div>
+        </dl>
+        <div id="board" aria-hidden="true"></div>
+        <p id="status" role="status"></p>
+        <ul class="legend" aria-label="Map symbols">
+          <li><b aria-hidden="true">R</b> Rover</li>
+          <li><b aria-hidden="true">+</b> Beacon</li>
+          <li><b aria-hidden="true">!</b> Hazard</li>
+        </ul>
+      </section>
+      <section class="controls" aria-label="Rover controls">
+        <div class="actions">
+          <button id="start" type="button">Start</button>
+          <button id="restart" type="button">Restart</button>
+        </div>
+        <div class="pad" role="group" aria-label="Move rover">
+          <button type="button" data-direction="up">Up</button>
+          <button type="button" data-direction="left">Left</button>
+          <button type="button" data-direction="down">Down</button>
+          <button type="button" data-direction="right">Right</button>
+        </div>
+        <p class="hint">Use arrow keys, WASD, or the direction buttons. Hold a direction to keep moving.</p>
+        <button id="read-field" type="button">Read field positions</button>
+        <p id="position" role="status"></p>
+      </section>
+    </div>
+    <noscript>Enable JavaScript to play Signal Sprint.</noscript>
+  </main>
+</body>
+</html>
